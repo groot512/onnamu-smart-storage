@@ -133,123 +133,219 @@
  @page { @bottom-center { content:"주식회사 온나무 (ONNAMU Co., Ltd.) · 대외비(경영진 보고용)"; font-family:'Noto Sans KR',sans-serif; font-size:8pt; color:#526373; } }
  footer { display:none; }
 </style>
+<style>
+ .nav-tools { display:flex; align-items:center; gap:20px; }
+ .topbar .nav { margin-left:auto; }
+ .lang-switch { display:inline-flex; align-items:center; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); border-radius:7px; padding:2px; gap:2px; }
+ .lang-btn { background:transparent; color:rgba(255,255,255,.78); border:none; border-radius:5px; padding:4px 9px; font-family:inherit; font-size:.76rem; font-weight:700; letter-spacing:.04em; cursor:pointer; }
+ .lang-btn:hover { color:#fff; background:rgba(255,255,255,.12); }
+ .lang-btn.active { background:#fff; color:var(--navy); box-shadow:0 1px 3px rgba(0,0,0,.2); }
+ html[lang="en"], html[lang="id"] { word-break:normal; }
+ html[lang="en"] h2 small, html[lang="id"] h2 small { display:none; }
+ @media screen and (max-width:1050px) {
+   .card .card-top { flex-wrap:wrap; }
+ }
+</style>
+<style media="print">
+ #versions .actions { display:none; }
+ #versions .changes { margin-bottom:0; font-size:8.5pt; line-height:1.35; }
+ #versions .card, #versions .card.latest { padding:8px 12px; }
+ .hero h1 { font-size:18pt; margin-bottom:4px; }
+ .hero .eyebrow { margin-bottom:4px; }
+ .hero p:not(.eyebrow):not(.sub) { display:none; }
+ #history { break-inside:avoid; margin:0 !important; }
+ #history h2 { margin-bottom:6px; }
+ .timeline li { display:grid; grid-template-columns:100px 1fr; padding:4px 12px; font-size:8.5pt; }
+ .timeline p { font-size:8.5pt; }
+ table { font-size:8pt; line-height:1.25; }
+ td,tbody th { padding:3px 8px; }
+ thead th { padding:5px 8px; }
+ #compare .note { margin-top:5px; }
+ #compare { margin-bottom:0; }
+</style>
+<style>
+ td .badge { margin-right:5px; }
+</style>
 </head>
 <body>
 <nav class="topbar" aria-label="페이지 메뉴">
  <div class="topbar-inner">
-  <div class="brand"><span class="brand-mark">ON</span>온나무 스마트 스토리지</div>
-  <div class="nav"><a href="#versions">버전 목록</a><a href="#compare">버전 비교</a><a href="#history">변경 이력</a></div>
+  <div class="brand"><span class="brand-mark">ON</span><span data-i18n="0">온나무 스마트 스토리지</span></div>
+  <div class="nav"><a href="#versions"><span data-i18n="1">버전 목록</span></a><a href="#compare"><span data-i18n="2">버전 비교</span></a><a href="#history"><span data-i18n="3">변경 이력</span></a></div>
+  <div class="lang-switch" role="group" aria-label="Language Switcher">
+   <button type="button" class="lang-btn active" data-lang="ko" aria-pressed="true" lang="ko" aria-label="한국어">KO</button>
+   <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+   <button type="button" class="lang-btn" data-lang="id" aria-pressed="false" lang="id" aria-label="Bahasa Indonesia">ID</button>
+  </div>
  </div>
 </nav>
 <main id="pageRoot">
  <header class="hero">
   <div>
    <p class="eyebrow">ONNAMU · VERSION MANAGEMENT</p>
-   <h1>소형 스마트 스토리지 사업계획서 — 버전 관리</h1>
-   <p>인도네시아 농·수산물 소형 스마트 스토리지 사업계획서의 버전별 내용과 변경 사항입니다.</p>
-   <p class="sub">Version list / Daftar versi · 최종 갱신 2026-12-31 (KST)</p>
+   <h1><span data-i18n="4">소형 스마트 스토리지 사업계획서 — 버전 관리</span></h1>
+   <p><span data-i18n="5">인도네시아 농·수산물 소형 스마트 스토리지 사업계획서의 버전별 내용과 변경 사항입니다.</span></p>
+   <p class="sub"><span data-i18n="6">Version list / Daftar versi · 최종 갱신 2026-12-31 (KST)</span></p>
   </div>
-  <button class="btn no-print" type="button" onclick="window.print()">인쇄 / PDF 저장</button>
+  <button class="btn no-print" type="button" onclick="window.print()"><span data-i18n="7">인쇄 / PDF 저장</span></button>
  </header>
 
  <section id="versions">
-  <h2>버전 목록 <small>Versions / Versi</small></h2>
+  <h2><span data-i18n="1">버전 목록</span> <small>Versions / Versi</small></h2>
   <div class="cards">
    <article class="card" id="card-v1">
-    <div class="card-top"><span class="ver">v1</span><span class="badge">이전</span></div>
-    <h3>v1 기본 버전</h3>
-    <p class="date">작성일 2026-12-28</p>
+    <div class="card-top"><span class="ver">v1</span><span class="badge"><span data-i18n="8">이전</span></span></div>
+    <h3><span data-i18n="9">v1 기본 버전</span></h3>
+    <p class="date"><span data-i18n="10">작성일 2026-12-28</span></p>
     <ul class="changes">
-     <li>태양광·축냉(PCM) 하이브리드 + AIoT 정밀제어 분산형 콜드체인</li>
-     <li>초소형 모듈 유닛(Type A)과 20ft 컨테이너형 허브 유닛(Type B)</li>
-     <li>비용·수익성 추정, 지역별 적용 전략 및 로드맵 포함</li>
+     <li><span data-i18n="11">태양광·축냉(PCM) 하이브리드 + AIoT 정밀제어 분산형 콜드체인</span></li>
+     <li><span data-i18n="12">초소형 모듈 유닛(Type A)과 20ft 컨테이너형 허브 유닛(Type B)</span></li>
+     <li><span data-i18n="13">비용·수익성 추정, 지역별 적용 전략 및 로드맵 포함</span></li>
     </ul>
     <div class="actions">
-     <a class="btn primary" href="../?lang=ko">v1 보기</a>
-     <a class="btn" href="pdf/smart-storage-v1-ko.pdf">한글 PDF</a>
+     <a class="btn primary" href="../?lang=ko" data-version-path="../"><span data-i18n="14">v1 보기</span></a>
+     <a class="btn" href="pdf/smart-storage-v1-ko.pdf"><span data-i18n="15">한글 PDF</span></a>
      <div class="langs"><a href="../?lang=en">English</a><a href="../?lang=id">Bahasa Indonesia</a></div>
     </div>
    </article>
 
-   <article class="card latest" id="card-v2">
-    <div class="card-top"><span class="ver">v2.1</span><span class="badge b-latest">최신</span></div>
-    <h3>v2.1 PEF 결합 모델</h3>
-    <p class="date">작성일 2026-12-30</p>
+   <article class="card" id="card-v2">
+    <div class="card-top"><span class="ver">v2.1</span><span class="badge"><span data-i18n="8">이전</span></span></div>
+    <h3><span data-i18n="17">v2.1 PEF 결합 모델</span></h3>
+    <p class="date"><span data-i18n="18">작성일 2026-12-30</span></p>
     <ul class="changes">
-     <li>「보관 + 1차 가공 마을 거점」으로 확장</li>
-     <li>PEF(펄스 전기장) 전처리 → HOCl 살균세척 → 건조 라인 추가</li>
-     <li>장비 사양표와 사진 추가(제조사명·로고 마스킹)</li>
+     <li><span data-i18n="19">「보관 + 1차 가공 마을 거점」으로 확장</span></li>
+     <li><span data-i18n="20">PEF(펄스 전기장) 전처리 → HOCl 살균세척 → 건조 라인 추가</span></li>
+     <li><span data-i18n="21">장비 사양표와 사진 추가(제조사명·로고 마스킹)</span></li>
     </ul>
     <div class="actions">
-     <a class="btn primary" href="../v2/?lang=ko">v2.1 보기</a>
-     <a class="btn" href="pdf/smart-storage-v2.1-ko.pdf">한글 PDF</a>
+     <a class="btn primary" href="../v2/?lang=ko" data-version-path="../v2/"><span data-i18n="22">v2.1 보기</span></a>
+     <a class="btn" href="pdf/smart-storage-v2.1-ko.pdf"><span data-i18n="15">한글 PDF</span></a>
      <div class="langs"><a href="../v2/?lang=en">English</a><a href="../v2/?lang=id">Bahasa Indonesia</a></div>
     </div>
    </article>
 
    <article class="card latest" id="card-v3">
-    <div class="card-top"><span class="ver">v3</span><span class="badge b-latest" id="v3-badge">최신(초안)</span></div>
-    <h3>v3 목조 구조·현지 파트너 시공안</h3>
-    <p class="date">작성일 2026-12-31</p>
+    <div class="card-top"><span class="ver">v3</span><span class="badge b-latest" id="v3-badge"><span data-i18n="23">최신(초안)</span></span></div>
+    <h3><span data-i18n="24">v3 목조 구조·현지 파트너 시공안</span></h3>
+    <p class="date"><span data-i18n="25">작성일 2026-12-31</span></p>
     <ul class="changes" id="v3-changes">
-     <li>구조를 컨테이너형에서 목조 뼈대 + 플라스틱(PC·FRP·PVC/ASA) 외장 마감으로 변경</li>
-     <li>내부에 조립식 우레탄 샌드위치 패널 저온실(룸-인-룸), 기밀·방습·공조 적용</li>
-     <li>시설·설비를 현지 파트너 업체와 함께 진행(현지 목조 시공 파트너 협의 중)</li>
-     <li>목조형 예상 이미지 추가, 비용은 v1/v2 컨테이너형 기준(참고)으로 표기</li>
+     <li><span data-i18n="26">구조를 컨테이너형에서 목조 뼈대 + 플라스틱(PC·FRP·PVC/ASA) 외장 마감으로 변경</span></li>
+     <li><span data-i18n="27">내부에 조립식 우레탄 샌드위치 패널 저온실(룸-인-룸), 기밀·방습·공조 적용</span></li>
+     <li><span data-i18n="28">시설·설비를 현지 파트너 업체와 함께 진행(현지 목조 시공 파트너 협의 중)</span></li>
+     <li><span data-i18n="29">목조형 예상 이미지 추가, 비용은 v1/v2 컨테이너형 기준(참고)으로 표기</span></li>
     </ul>
     <div class="actions">
-     <a class="btn primary" href="../v3/?lang=ko">v3 보기</a>
-     <a class="btn" href="pdf/smart-storage-v3-ko.pdf" id="v3-pdf">한글 PDF</a>
+     <a class="btn primary" href="../v3/?lang=ko" data-version-path="../v3/"><span data-i18n="30">v3 보기</span></a>
+     <a class="btn" href="pdf/smart-storage-v3-ko.pdf" id="v3-pdf"><span data-i18n="15">한글 PDF</span></a>
      <div class="langs"><a href="../v3/?lang=en">English</a><a href="../v3/?lang=id">Bahasa Indonesia</a></div>
     </div>
    </article>
 
    <article class="card private" id="card-smart-glass">
-    <div class="card-top"><span class="ver" style="font-size:1rem">별도 초안</span><span class="badge">내부 검토</span></div>
-    <h3>스마트 글라스 관제 결합안 (초안) — 내부 검토 중, 비공개</h3>
-    <p class="date">작성일 2026-12-30</p>
-    <div class="actions muted">내부 검토 중 — 비공개</div>
+    <div class="card-top"><span class="ver" style="font-size:1rem"><span data-i18n="31">별도 초안</span></span><span class="badge"><span data-i18n="32">내부 검토</span></span></div>
+    <h3><span data-i18n="33">스마트 글라스 관제 결합안 (초안) — 내부 검토 중, 비공개</span></h3>
+    <p class="date"><span data-i18n="18">작성일 2026-12-30</span></p>
+    <div class="actions muted"><span data-i18n="34">내부 검토 중 — 비공개</span></div>
    </article>
   </div>
-  <p class="note">‘최신’은 현재 열람 가능한 완료 버전 중 가장 최근 버전을 뜻합니다. ‘보기’는 한국어로 열립니다.</p>
+  <p class="note"><span data-i18n="35">v3는 가장 최근 버전이며 아직 초안입니다. ‘보기’ 버튼은 선택한 언어로 열립니다. PDF는 한국어만 제공됩니다.</span></p>
  </section>
 
  <section id="compare">
-  <h2>버전별 비교표 <small>Comparison / Perbandingan</small></h2>
+  <h2><span data-i18n="36">버전별 비교표</span> <small>Comparison / Perbandingan</small></h2>
   <div class="table-wrap">
    <table id="comparison">
     <colgroup><col class="c0"><col><col><col></colgroup>
-    <thead><tr><th scope="col">비교 항목</th><th scope="col">v1 기본 버전</th><th scope="col">v2.1 PEF 결합 모델</th><th scope="col">v3 목조 구조·현지 파트너 시공안</th></tr></thead>
+    <thead><tr><th scope="col"><span data-i18n="37">비교 항목</span></th><th scope="col"><span data-i18n="9">v1 기본 버전</span></th><th scope="col"><span data-i18n="17">v2.1 PEF 결합 모델</span></th><th scope="col"><span data-i18n="24">v3 목조 구조·현지 파트너 시공안</span></th></tr></thead>
     <tbody>
-     <tr data-row="date"><th scope="row">작성일</th><td>2026-12-28</td><td>2026-12-30</td><td>2026-12-31</td></tr>
-     <tr data-row="concept"><th scope="row">핵심 콘셉트</th><td>태양광·축냉(PCM) 하이브리드 전력과 AIoT 정밀 환경제어를 결합한 분산형 콜드체인. 산지에서 농·수산물을 예냉·냉장·냉동 보관.</td><td>「보관 + 1차 가공 마을 거점」. v1 보관 기능에 산지 1차 가공을 추가해 건조품·가공 원료 생산.</td><td>v2.1의 보관 + PEF 1차 가공 모델을 유지하면서, 구조를 목조 뼈대 + 플라스틱 외장 마감으로 바꾸고 시설·설비를 현지 파트너 업체와 함께 진행.</td></tr>
-     <tr data-row="structure"><th scope="row">구조·외장</th><td><div><b>Type A</b>: 3~5톤급 초소형 모듈 유닛. 고밀도 PU 샌드위치 패널 100~120mm.</div><div><b>Type B</b>: 10톤급 20ft 컨테이너형 허브 유닛. 해양등급 PU 120~150mm, 방염 에폭시 코팅.</div></td><td>v1과 동일. Type A 초소형 모듈 유닛 및 Type B 20ft 컨테이너형 허브 유닛에 가공 라인 결합.</td><td>목조 뼈대 + 플라스틱(PC·FRP·PVC/ASA) 마감. 내부 우레탄 샌드위치 패널 저온실.</td></tr>
-     <tr data-row="power"><th scope="row">전력</th><td><div>태양광 + LFP ESS + PCM 축냉. 현지 전력망(PLN)·발전기와 자동 절체하는 구성 포함.</div><div>Type A: 태양광 3~5kWp, ESS 10kWh</div><div>Type B: 태양광 6~10kWp, ESS 20kWh</div></td><td>v1의 보관 설비 구성에 가공 라인 전력 추가 필요. PEF·건조 설비의 전력 사용량은 협의 후 산정. 마을 전력 안정성 사전 점검.</td><td>v1/v2의 지붕 태양광 + LFP ESS + PCM 축냉 구성 유지.</td></tr>
-     <tr data-row="cooling"><th scope="row">저온·환경제어</th><td>인버터 압축기, ±0.5°C 온도 제어, 농산물 상대습도 80~95% 유지, 성에 감지 기반 지능형 제상. PCM 축냉으로 정전 시 냉기 유지.</td><td>v1의 저온·환경제어 유지. 건조 후 온·습도가 관리되는 스마트 스토리지에 보관.</td><td>v1/v2의 인버터·AIoT 정밀 제어 유지. 목조 골조 안에 조립식 우레탄 샌드위치 패널 저온실(룸-인-룸), 기밀 시공, 방습층, 항온항습기·냉각기 적용.</td></tr>
-     <tr data-row="processing"><th scope="row">가공 설비 (PEF 등)</th><td>별도 가공 설비 없음. 보관 전용이며 건조는 외부 의존.</td><td>40kV급 PEF 전처리 → HOCl(차아염소산) 살균세척 → 동결·감압·열풍 건조. 장비 사진과 사양표 추가.</td><td>v2.1의 PEF 전처리 → 살균세척 → 건조 라인 유지.</td></tr>
-     <tr data-row="iot"><th scope="row">관제/IoT</th><td>다점 온·습도 및 도어 센서, 4G/MQTT AIoT 게이트웨이, 오프라인 30일 로컬 저장. 온나무 클라우드 통합 대시보드, QR/RFID 이력 추적, 단계별 알람.</td><td>v1과 동일(저온 보관 설비 관제 기준).</td><td>v1/v2와 동일. 온나무가 AIoT 관제 담당.</td></tr>
-     <tr data-row="construction"><th scope="row">시공·설비 주체</th><td>한국 핵심 제어 설비 공급 + 인도네시아 현지 반조립(SKD). 현지 시공 및 POLBAN 기술인력 연계 시운전 제안. 한국 완제품 수출형도 검토.</td><td>v1의 보관 설비 구성 유지. 가공 설비는 국내 PEF 기술 파트너와 협의 중.</td><td>시설·설비를 현지 파트너 업체와 함께 진행. 온나무(기획·설계 표준·AIoT 관제·PEF 연계·운영 교육) / 현지 파트너(목조 골조·외장 시공, 설비 설치·유지보수, 자재 조달) / 국내 기술 파트너(PEF, 제어 장비). 현지 목조 시공 파트너는 협의 중.</td></tr>
-     <tr data-row="cost"><th scope="row">비용 표기 상태</th><td><div>초기 추정 모델. 실제 견적은 파트너 선정 후 확정.</div><div>현지 반조립 기준 Type A $21,000, Type B $35,500.</div></td><td>보관 설비는 v1 추정 모델 유지. PEF 가공 라인의 설비 가격은 협의 후 산정.</td><td>기존 비용 수치는 v1/v2 컨테이너형 기준(참고)으로 표기. 목조형 시공비는 현지 파트너 견적 후 산정 [확인 필요].</td></tr>
-     <tr data-row="market"><th scope="row">대상 지역·수요처</th><td>자바 남부 어항(칠라찹·팡안다란), 서자바 농촌(반둥·수방 등), 동부 도서·낙후지역. 어민·농가, 마을 협동조합, 공공기관, 무상급식(MBG) 공급망.</td><td>v1 대상 지역·수요처에 마을 창고와 협동조합 거점 추가. 전력이 비교적 안정적인 거점 1곳에서 시범 운영 후 확대.</td><td>v2.1 대상 지역·수요처 유지. 현지 자재·인력 활용이 가능한 마을 거점 중심.</td></tr>
-     <tr data-row="risks"><th scope="row">주요 리스크</th><td>해안 염분 부식, 정전·저전압·통신 음영, 현지 조달 요건(TKDN)과 입찰 장벽, 재원 미확보, 현지 AS 및 POLBAN 역할 미확정.</td><td>v1 리스크 유지. 가공 설비의 추가 전력 부담, 품목별 PEF 적용 효과의 시범 검증 필요.</td><td>목재 변형·흰개미·습기, 화재, 현지 시공 품질 편차. 방부·방충 처리, 방습층, 콘크리트 기초, 난연 전선관, 표준 시공 매뉴얼·검수 체크리스트로 대응.</td></tr>
-     <tr data-row="status"><th scope="row">상태</th><td><span class="badge">이전</span> 기본 버전 보존</td><td><span class="badge b-latest">최신</span> 3개 국어 열람 가능</td><td><span class="badge b-latest">최신(초안)</span> 3개 국어 열람 가능</td></tr>
+     <tr data-row="date"><th scope="row"><span data-i18n="38">작성일</span></th><td>2026-12-28</td><td>2026-12-30</td><td>2026-12-31</td></tr>
+     <tr data-row="concept"><th scope="row"><span data-i18n="39">핵심 콘셉트</span></th><td><span data-i18n="40">태양광·축냉(PCM) 하이브리드 전력과 AIoT 정밀 환경제어를 결합한 분산형 콜드체인. 산지에서 농·수산물을 예냉·냉장·냉동 보관.</span></td><td><span data-i18n="41">「보관 + 1차 가공 마을 거점」. v1 보관 기능에 산지 1차 가공을 추가해 건조품·가공 원료 생산.</span></td><td><span data-i18n="42">v2.1의 보관 + PEF 1차 가공 모델을 유지하면서, 구조를 목조 뼈대 + 플라스틱 외장 마감으로 바꾸고 시설·설비를 현지 파트너 업체와 함께 진행.</span></td></tr>
+     <tr data-row="structure"><th scope="row"><span data-i18n="43">구조·외장</span></th><td><div><b>Type A</b><span data-i18n="44">: 3~5톤급 초소형 모듈 유닛. 고밀도 PU 샌드위치 패널 100~120mm.</span></div><div><b>Type B</b><span data-i18n="45">: 10톤급 20ft 컨테이너형 허브 유닛. 해양등급 PU 120~150mm, 방염 에폭시 코팅.</span></div></td><td><span data-i18n="46">v1과 동일. Type A 초소형 모듈 유닛 및 Type B 20ft 컨테이너형 허브 유닛에 가공 라인 결합.</span></td><td><span data-i18n="47">목조 뼈대 + 플라스틱(PC·FRP·PVC/ASA) 마감. 내부 우레탄 샌드위치 패널 저온실.</span></td></tr>
+     <tr data-row="power"><th scope="row"><span data-i18n="48">전력</span></th><td><div><span data-i18n="49">태양광 + LFP ESS + PCM 축냉. 현지 전력망(PLN)·발전기와 자동 절체하는 구성 포함.</span></div><div><span data-i18n="50">Type A: 태양광 3~5kWp, ESS 10kWh</span></div><div><span data-i18n="51">Type B: 태양광 6~10kWp, ESS 20kWh</span></div></td><td><span data-i18n="52">v1의 보관 설비 구성에 가공 라인 전력 추가 필요. PEF·건조 설비의 전력 사용량은 협의 후 산정. 마을 전력 안정성 사전 점검.</span></td><td><span data-i18n="53">v1/v2의 지붕 태양광 + LFP ESS + PCM 축냉 구성 유지.</span></td></tr>
+     <tr data-row="cooling"><th scope="row"><span data-i18n="54">저온·환경제어</span></th><td><span data-i18n="55">인버터 압축기, ±0.5°C 온도 제어, 농산물 상대습도 80~95% 유지, 성에 감지 기반 지능형 제상. PCM 축냉으로 정전 시 냉기 유지.</span></td><td><span data-i18n="56">v1의 저온·환경제어 유지. 건조 후 온·습도가 관리되는 스마트 스토리지에 보관.</span></td><td><span data-i18n="57">v1/v2의 인버터·AIoT 정밀 제어 유지. 목조 골조 안에 조립식 우레탄 샌드위치 패널 저온실(룸-인-룸), 기밀 시공, 방습층, 항온항습기·냉각기 적용.</span></td></tr>
+     <tr data-row="processing"><th scope="row"><span data-i18n="58">가공 설비 (PEF 등)</span></th><td><span data-i18n="59">별도 가공 설비 없음. 보관 전용이며 건조는 외부 의존.</span></td><td><span data-i18n="60">40kV급 PEF 전처리 → HOCl(차아염소산) 살균세척 → 동결·감압·열풍 건조. 장비 사진과 사양표 추가.</span></td><td><span data-i18n="61">v2.1의 PEF 전처리 → 살균세척 → 건조 라인 유지.</span></td></tr>
+     <tr data-row="iot"><th scope="row"><span data-i18n="62">관제/IoT</span></th><td><span data-i18n="63">다점 온·습도 및 도어 센서, 4G/MQTT AIoT 게이트웨이, 오프라인 30일 로컬 저장. 온나무 클라우드 통합 대시보드, QR/RFID 이력 추적, 단계별 알람.</span></td><td><span data-i18n="64">v1과 동일(저온 보관 설비 관제 기준).</span></td><td><span data-i18n="65">v1/v2와 동일. 온나무가 AIoT 관제 담당.</span></td></tr>
+     <tr data-row="construction"><th scope="row"><span data-i18n="66">시공·설비 주체</span></th><td><span data-i18n="67">한국 핵심 제어 설비 공급 + 인도네시아 현지 반조립(SKD). 현지 시공 및 POLBAN 기술인력 연계 시운전 제안. 한국 완제품 수출형도 검토.</span></td><td><span data-i18n="68">v1의 보관 설비 구성 유지. 가공 설비는 국내 PEF 기술 파트너와 협의 중.</span></td><td><span data-i18n="69">시설·설비를 현지 파트너 업체와 함께 진행. 온나무(기획·설계 표준·AIoT 관제·PEF 연계·운영 교육) / 현지 파트너(목조 골조·외장 시공, 설비 설치·유지보수, 자재 조달) / 국내 기술 파트너(PEF, 제어 장비). 현지 목조 시공 파트너는 협의 중.</span></td></tr>
+     <tr data-row="cost"><th scope="row"><span data-i18n="70">비용 표기 상태</span></th><td><div><span data-i18n="71">초기 추정 모델. 실제 견적은 파트너 선정 후 확정.</span></div><div><span data-i18n="72">현지 반조립 기준 Type A $21,000, Type B $35,500.</span></div></td><td><span data-i18n="73">보관 설비는 v1 추정 모델 유지. PEF 가공 라인의 설비 가격은 협의 후 산정.</span></td><td><span data-i18n="74">기존 비용 수치는 v1/v2 컨테이너형 기준(참고)으로 표기. 목조형 시공비는 현지 파트너 견적 후 산정 [확인 필요].</span></td></tr>
+     <tr data-row="market"><th scope="row"><span data-i18n="75">대상 지역·수요처</span></th><td><span data-i18n="76">자바 남부 어항(칠라찹·팡안다란), 서자바 농촌(반둥·수방 등), 동부 도서·낙후지역. 어민·농가, 마을 협동조합, 공공기관, 무상급식(MBG) 공급망.</span></td><td><span data-i18n="77">v1 대상 지역·수요처에 마을 창고와 협동조합 거점 추가. 전력이 비교적 안정적인 거점 1곳에서 시범 운영 후 확대.</span></td><td><span data-i18n="78">v2.1 대상 지역·수요처 유지. 현지 자재·인력 활용이 가능한 마을 거점 중심.</span></td></tr>
+     <tr data-row="risks"><th scope="row"><span data-i18n="79">주요 리스크</span></th><td><span data-i18n="80">해안 염분 부식, 정전·저전압·통신 음영, 현지 조달 요건(TKDN)과 입찰 장벽, 재원 미확보, 현지 AS 및 POLBAN 역할 미확정.</span></td><td><span data-i18n="81">v1 리스크 유지. 가공 설비의 추가 전력 부담, 품목별 PEF 적용 효과의 시범 검증 필요.</span></td><td><span data-i18n="82">목재 변형·흰개미·습기, 화재, 현지 시공 품질 편차. 방부·방충 처리, 방습층, 콘크리트 기초, 난연 전선관, 표준 시공 매뉴얼·검수 체크리스트로 대응.</span></td></tr>
+     <tr data-row="status"><th scope="row"><span data-i18n="83">상태</span></th><td><span class="badge"><span data-i18n="8">이전</span></span> <span data-i18n="84">기본 버전 보존</span></td><td><span class="badge"><span data-i18n="8">이전</span></span> <span data-i18n="85">3개 국어 열람 가능</span></td><td><span class="badge b-latest"><span data-i18n="23">최신(초안)</span></span> <span data-i18n="85">3개 국어 열람 가능</span></td></tr>
     </tbody>
    </table>
   </div>
-  <p class="note">v1과 v2.1은 각 사업계획서 본문을 기준으로 정리했습니다. 내부 검토 중인 스마트 글라스 관제 결합안(초안)은 비교표에서 제외했습니다.</p>
+  <p class="note"><span data-i18n="86">v1과 v2.1은 각 사업계획서 본문을 기준으로 정리했습니다. 내부 검토 중인 스마트 글라스 관제 결합안(초안)은 비교표에서 제외했습니다.</span></p>
  </section>
 
  <section id="history">
-  <h2>변경 이력 <small>History / Riwayat</small></h2>
+  <h2><span data-i18n="3">변경 이력</span> <small>History / Riwayat</small></h2>
   <ol class="timeline">
-   <li><time datetime="2026-12-28">2026-12-28</time><div><b>v1 기본 버전</b><p>태양광·축냉 하이브리드 및 AIoT 제어 기반의 저온 보관 사업계획서 작성.</p></div></li>
-   <li><time datetime="2026-12-30">2026-12-30</time><div><b>v2 PEF 결합 모델</b><p>v1을 보존하고 별도 복사본에 보관 + 1차 가공 마을 거점 모델 추가.</p></div></li>
-   <li><time datetime="2026-12-30">2026-12-30</time><div><b>v2.1 장비 정보 보완</b><p>PEF 가공 장비의 구성·사양표와 마스킹된 장비 사진 추가.</p></div></li>
-   <li id="history-v3"><time datetime="2026-12-31">2026-12-31</time><div><b>v3 목조 구조·현지 파트너 시공안</b><p>v2.1을 바탕으로 별도 버전 작성. 목조 뼈대 + 플라스틱 외장 마감 구조, 현지 파트너 시공, 예상 이미지 추가.</p></div></li>
+   <li><time datetime="2026-12-28">2026-12-28</time><div><b><span data-i18n="9">v1 기본 버전</span></b><p><span data-i18n="87">태양광·축냉 하이브리드 및 AIoT 제어 기반의 저온 보관 사업계획서 작성.</span></p></div></li>
+   <li><time datetime="2026-12-30">2026-12-30</time><div><b><span data-i18n="88">v2 PEF 결합 모델</span></b><p><span data-i18n="89">v1을 보존하고 별도 복사본에 보관 + 1차 가공 마을 거점 모델 추가.</span></p></div></li>
+   <li><time datetime="2026-12-30">2026-12-30</time><div><b><span data-i18n="90">v2.1 장비 정보 보완</span></b><p><span data-i18n="91">PEF 가공 장비의 구성·사양표와 마스킹된 장비 사진 추가.</span></p></div></li>
+   <li id="history-v3"><time datetime="2026-12-31">2026-12-31</time><div><b><span data-i18n="24">v3 목조 구조·현지 파트너 시공안</span></b><p><span data-i18n="92">v2.1을 바탕으로 별도 버전 작성. 목조 뼈대 + 플라스틱 외장 마감 구조, 현지 파트너 시공, 예상 이미지 추가.</span></p></div></li>
   </ol>
  </section>
 
- <footer>주식회사 온나무 (ONNAMU Co., Ltd.) · 인도네시아 농·수산물 소형 스마트 스토리지 사업계획서 · 대외비(경영진 보고용)</footer>
+ <footer><span data-i18n="93">주식회사 온나무 (ONNAMU Co., Ltd.) · 인도네시아 농·수산물 소형 스마트 스토리지 사업계획서 · 대외비(경영진 보고용)</span></footer>
 </main>
+<script id="i18n-data" type="application/json">{"text": {"ko": ["온나무 스마트 스토리지", "버전 목록", "버전 비교", "변경 이력", "소형 스마트 스토리지 사업계획서 — 버전 관리", "인도네시아 농·수산물 소형 스마트 스토리지 사업계획서의 버전별 내용과 변경 사항입니다.", "Version list / Daftar versi · 최종 갱신 2026-12-31 (KST)", "인쇄 / PDF 저장", "이전", "v1 기본 버전", "작성일 2026-12-28", "태양광·축냉(PCM) 하이브리드 + AIoT 정밀제어 분산형 콜드체인", "초소형 모듈 유닛(Type A)과 20ft 컨테이너형 허브 유닛(Type B)", "비용·수익성 추정, 지역별 적용 전략 및 로드맵 포함", "v1 보기", "한글 PDF", "최신", "v2.1 PEF 결합 모델", "작성일 2026-12-30", "「보관 + 1차 가공 마을 거점」으로 확장", "PEF(펄스 전기장) 전처리 → HOCl 살균세척 → 건조 라인 추가", "장비 사양표와 사진 추가(제조사명·로고 마스킹)", "v2.1 보기", "최신(초안)", "v3 목조 구조·현지 파트너 시공안", "작성일 2026-12-31", "구조를 컨테이너형에서 목조 뼈대 + 플라스틱(PC·FRP·PVC/ASA) 외장 마감으로 변경", "내부에 조립식 우레탄 샌드위치 패널 저온실(룸-인-룸), 기밀·방습·공조 적용", "시설·설비를 현지 파트너 업체와 함께 진행(현지 목조 시공 파트너 협의 중)", "목조형 예상 이미지 추가, 비용은 v1/v2 컨테이너형 기준(참고)으로 표기", "v3 보기", "별도 초안", "내부 검토", "스마트 글라스 관제 결합안 (초안) — 내부 검토 중, 비공개", "내부 검토 중 — 비공개", "v3는 가장 최근 버전이며 아직 초안입니다. ‘보기’ 버튼은 선택한 언어로 열립니다. PDF는 한국어만 제공됩니다.", "버전별 비교표", "비교 항목", "작성일", "핵심 콘셉트", "태양광·축냉(PCM) 하이브리드 전력과 AIoT 정밀 환경제어를 결합한 분산형 콜드체인. 산지에서 농·수산물을 예냉·냉장·냉동 보관.", "「보관 + 1차 가공 마을 거점」. v1 보관 기능에 산지 1차 가공을 추가해 건조품·가공 원료 생산.", "v2.1의 보관 + PEF 1차 가공 모델을 유지하면서, 구조를 목조 뼈대 + 플라스틱 외장 마감으로 바꾸고 시설·설비를 현지 파트너 업체와 함께 진행.", "구조·외장", ": 3~5톤급 초소형 모듈 유닛. 고밀도 PU 샌드위치 패널 100~120mm.", ": 10톤급 20ft 컨테이너형 허브 유닛. 해양등급 PU 120~150mm, 방염 에폭시 코팅.", "v1과 동일. Type A 초소형 모듈 유닛 및 Type B 20ft 컨테이너형 허브 유닛에 가공 라인 결합.", "목조 뼈대 + 플라스틱(PC·FRP·PVC/ASA) 마감. 내부 우레탄 샌드위치 패널 저온실.", "전력", "태양광 + LFP ESS + PCM 축냉. 현지 전력망(PLN)·발전기와 자동 절체하는 구성 포함.", "Type A: 태양광 3~5kWp, ESS 10kWh", "Type B: 태양광 6~10kWp, ESS 20kWh", "v1의 보관 설비 구성에 가공 라인 전력 추가 필요. PEF·건조 설비의 전력 사용량은 협의 후 산정. 마을 전력 안정성 사전 점검.", "v1/v2의 지붕 태양광 + LFP ESS + PCM 축냉 구성 유지.", "저온·환경제어", "인버터 압축기, ±0.5°C 온도 제어, 농산물 상대습도 80~95% 유지, 성에 감지 기반 지능형 제상. PCM 축냉으로 정전 시 냉기 유지.", "v1의 저온·환경제어 유지. 건조 후 온·습도가 관리되는 스마트 스토리지에 보관.", "v1/v2의 인버터·AIoT 정밀 제어 유지. 목조 골조 안에 조립식 우레탄 샌드위치 패널 저온실(룸-인-룸), 기밀 시공, 방습층, 항온항습기·냉각기 적용.", "가공 설비 (PEF 등)", "별도 가공 설비 없음. 보관 전용이며 건조는 외부 의존.", "40kV급 PEF 전처리 → HOCl(차아염소산) 살균세척 → 동결·감압·열풍 건조. 장비 사진과 사양표 추가.", "v2.1의 PEF 전처리 → 살균세척 → 건조 라인 유지.", "관제/IoT", "다점 온·습도 및 도어 센서, 4G/MQTT AIoT 게이트웨이, 오프라인 30일 로컬 저장. 온나무 클라우드 통합 대시보드, QR/RFID 이력 추적, 단계별 알람.", "v1과 동일(저온 보관 설비 관제 기준).", "v1/v2와 동일. 온나무가 AIoT 관제 담당.", "시공·설비 주체", "한국 핵심 제어 설비 공급 + 인도네시아 현지 반조립(SKD). 현지 시공 및 POLBAN 기술인력 연계 시운전 제안. 한국 완제품 수출형도 검토.", "v1의 보관 설비 구성 유지. 가공 설비는 국내 PEF 기술 파트너와 협의 중.", "시설·설비를 현지 파트너 업체와 함께 진행. 온나무(기획·설계 표준·AIoT 관제·PEF 연계·운영 교육) / 현지 파트너(목조 골조·외장 시공, 설비 설치·유지보수, 자재 조달) / 국내 기술 파트너(PEF, 제어 장비). 현지 목조 시공 파트너는 협의 중.", "비용 표기 상태", "초기 추정 모델. 실제 견적은 파트너 선정 후 확정.", "현지 반조립 기준 Type A $21,000, Type B $35,500.", "보관 설비는 v1 추정 모델 유지. PEF 가공 라인의 설비 가격은 협의 후 산정.", "기존 비용 수치는 v1/v2 컨테이너형 기준(참고)으로 표기. 목조형 시공비는 현지 파트너 견적 후 산정 [확인 필요].", "대상 지역·수요처", "자바 남부 어항(칠라찹·팡안다란), 서자바 농촌(반둥·수방 등), 동부 도서·낙후지역. 어민·농가, 마을 협동조합, 공공기관, 무상급식(MBG) 공급망.", "v1 대상 지역·수요처에 마을 창고와 협동조합 거점 추가. 전력이 비교적 안정적인 거점 1곳에서 시범 운영 후 확대.", "v2.1 대상 지역·수요처 유지. 현지 자재·인력 활용이 가능한 마을 거점 중심.", "주요 리스크", "해안 염분 부식, 정전·저전압·통신 음영, 현지 조달 요건(TKDN)과 입찰 장벽, 재원 미확보, 현지 AS 및 POLBAN 역할 미확정.", "v1 리스크 유지. 가공 설비의 추가 전력 부담, 품목별 PEF 적용 효과의 시범 검증 필요.", "목재 변형·흰개미·습기, 화재, 현지 시공 품질 편차. 방부·방충 처리, 방습층, 콘크리트 기초, 난연 전선관, 표준 시공 매뉴얼·검수 체크리스트로 대응.", "상태", "기본 버전 보존", "3개 국어 열람 가능", "v1과 v2.1은 각 사업계획서 본문을 기준으로 정리했습니다. 내부 검토 중인 스마트 글라스 관제 결합안(초안)은 비교표에서 제외했습니다.", "태양광·축냉 하이브리드 및 AIoT 제어 기반의 저온 보관 사업계획서 작성.", "v2 PEF 결합 모델", "v1을 보존하고 별도 복사본에 보관 + 1차 가공 마을 거점 모델 추가.", "v2.1 장비 정보 보완", "PEF 가공 장비의 구성·사양표와 마스킹된 장비 사진 추가.", "v2.1을 바탕으로 별도 버전 작성. 목조 뼈대 + 플라스틱 외장 마감 구조, 현지 파트너 시공, 예상 이미지 추가.", "주식회사 온나무 (ONNAMU Co., Ltd.) · 인도네시아 농·수산물 소형 스마트 스토리지 사업계획서 · 대외비(경영진 보고용)"], "en": ["ONNAMU Smart Storage", "Versions", "Compare versions", "Change history", "Small Smart Storage Business Plan — Version Management", "This page presents each version of the business plan for small smart storage for agricultural and fishery products in Indonesia, along with the changes between versions.", "Last updated 2026-12-31 (KST)", "Print / Save as PDF", "Previous", "v1 Base Version", "Date 2026-12-28", "Distributed cold chain combining hybrid solar power and phase change material (PCM) cold storage with AIoT precision control", "Extra-small modular unit (Type A) and 20 ft container-type hub unit (Type B)", "Includes cost and profitability estimates, regional implementation strategies, and roadmap", "View v1", "Korean PDF", "Latest", "v2.1 Integrated PEF Model", "Date 2026-12-30", "Expanded into a village hub for storage and primary processing", "Added line: PEF (pulsed electric field) pretreatment → HOCl sanitizing wash → drying", "Added equipment specifications and photos (manufacturer names and logos masked)", "View v2.1", "Latest (draft)", "v3 Timber Structure and Local Partner Construction", "Date 2026-12-31", "Changed structure from containers to a timber frame with plastic (PC, FRP, PVC/ASA) exterior cladding", "Prefabricated polyurethane sandwich panel cold room inside (room-in-room), with airtight sealing, moisture protection, and air conditioning", "Facilities and equipment to be implemented with local partner companies (discussions ongoing with local timber construction partners)", "Added conceptual image of the timber structure; costs shown for reference based on the v1/v2 container type", "View v3", "Separate draft", "Internal review", "Smart Glasses Monitoring Integration (Draft) — Under internal review, private", "Under internal review — Private", "v3 is the latest version and is still a draft. View buttons open the selected language. PDFs are available in Korean only.", "Version Comparison Table", "Item", "Date", "Core concept", "Distributed cold chain combining hybrid solar power and PCM cold storage with AIoT precision environmental control. Pre-cools, refrigerates, and freezes agricultural and fishery products at the source.", "Village hub for storage and primary processing. Adds primary processing at the source to v1 storage functions to produce dried products and raw materials for further processing.", "Retains v2.1 storage and PEF primary processing model, changes the structure to a timber frame with plastic exterior cladding, and implements facilities and equipment with local partner companies.", "Structure and exterior", ": 3–5 ton extra-small modular unit. High-density PU sandwich panels, 100–120 mm.", ": 10 ton, 20 ft container-type hub unit. Marine-grade PU 120–150 mm, corrosion-resistant epoxy coating.", "Same as v1. Processing line combined with Type A extra-small modular units and Type B 20 ft container-type hub units.", "Timber frame + plastic (PC, FRP, PVC/ASA) cladding. Internal cold room made of polyurethane sandwich panels.", "Power", "Solar power + LFP ESS + PCM cold storage. Includes a configuration with automatic transfer between the local grid (PLN) and a generator.", "Type A: solar 3–5 kWp, ESS 10 kWh", "Type B: solar 6–10 kWp, ESS 20 kWh", "Additional power for the processing line on top of the v1 storage facilities. Power consumption of PEF and drying equipment to be determined after consultation. Check village power stability in advance.", "Retains the v1/v2 rooftop solar + LFP ESS + PCM cold storage configuration.", "Cooling and environmental control", "Inverter compressor, ±0.5°C temperature control, 80–95% relative humidity for agricultural products, and smart defrost based on frost detection. PCM cold storage retains cooling during power outages.", "Retains v1 cooling and environmental control. After drying, products are stored in smart storage with controlled temperature and humidity.", "Retains v1/v2 inverter and AIoT precision control. Prefabricated polyurethane sandwich panel cold room inside the timber frame (room-in-room), airtight construction, moisture barrier, and temperature, humidity, and cooling equipment.", "Processing equipment (PEF, etc.)", "No separate processing equipment. Storage only; drying relies on external facilities.", "40 kV-class PEF pretreatment → HOCl (hypochlorous acid) sanitizing wash → freeze, vacuum, or hot-air drying. Equipment photos and specifications added.", "Retains the v2.1 PEF pretreatment → sanitizing wash → drying line.", "Monitoring / IoT", "Multi-point temperature and humidity sensors and door sensors, 4G/MQTT AIoT gateway, 30 days of offline local storage. ONNAMU integrated cloud dashboard, QR/RFID traceability, and tiered alerts.", "Same as v1 (for cold storage monitoring).", "Same as v1/v2. ONNAMU handles AIoT monitoring.", "Construction and installation", "Core control equipment supplied from Korea + local semi-knocked-down (SKD) assembly in Indonesia. Proposed local construction and commissioning with POLBAN technicians. Export of fully assembled units from Korea also considered.", "Retains v1 storage facility setup. Processing equipment under discussion with a Korean PEF technology partner.", "Facilities and equipment implemented with local partner companies. ONNAMU (planning, design standards, AIoT monitoring, PEF integration, operator training) / local partners (timber frame and exterior construction, equipment installation and maintenance, material procurement) / Korean technology partners (PEF, control equipment). Discussions ongoing with local timber construction partners.", "Cost status", "Preliminary estimate. Actual quotation to be finalized after partner selection.", "Based on local SKD assembly: Type A $21,000, Type B $35,500.", "Storage facilities retain v1 estimates. PEF processing line equipment prices to be determined after consultation.", "Existing cost figures are for reference, based on the v1/v2 container type. Timber construction costs to be determined after obtaining quotations from local partners [to be confirmed].", "Target regions and customers", "Fishing ports in southern Java (Cilacap, Pangandaran), rural West Java (Bandung, Subang, etc.), and remote islands and underdeveloped areas in eastern Indonesia. Fishers, farmers, village cooperatives, public institutions, and the free nutritious meal (MBG) supply chain.", "Adds village warehouses and cooperative hubs to the v1 target regions and customers. Pilot at one hub with relatively stable power, followed by expansion.", "Retains v2.1 target regions and customers. Focuses on village hubs that can use local materials and labor.", "Main risks", "Coastal salt corrosion, power outages, low voltage and communication dead zones, local content requirements (TKDN) and procurement barriers, unsecured funding, and undecided local after-sales service and POLBAN role.", "Retains v1 risks. Additional power demand from processing equipment and need to verify PEF effectiveness for each product through a pilot.", "Wood deformation, termites, moisture, fire, and variations in local construction quality. Mitigated through wood preservation and insect treatment, moisture barriers, concrete foundations, flame-retardant conduits, and a standard construction manual and inspection checklist.", "Status", "Base version retained", "Available in three languages", "v1 and v2.1 are summarized from their respective business plans. The Smart Glasses Monitoring Integration (draft), which is under internal review, is excluded from the comparison.", "Prepared the cold storage business plan based on hybrid solar power and PCM cold storage with AIoT control.", "v2 Integrated PEF Model", "Retained v1 and added the village hub model for storage and primary processing in a separate copy.", "v2.1 Equipment Information Added", "Added PEF processing equipment configuration, specifications, and masked equipment photos.", "Created a separate version based on v2.1. Added a timber frame with plastic exterior cladding, construction by local partners, and a conceptual image.", "ONNAMU Co., Ltd. · Business Plan for Small Smart Storage for Agricultural and Fishery Products in Indonesia · 대외비(경영진 보고용) / Confidential (for executive reporting)"], "id": ["ONNAMU Smart Storage", "Daftar Versi", "Perbandingan Versi", "Riwayat Perubahan", "Rencana Bisnis Penyimpanan Pintar Skala Kecil — Pengelolaan Versi", "Halaman ini menyajikan setiap versi rencana bisnis penyimpanan pintar skala kecil untuk produk pertanian dan perikanan di Indonesia beserta perubahannya.", "Terakhir diperbarui 2026-12-31 (KST)", "Cetak / Simpan sebagai PDF", "Sebelumnya", "v1 Versi Dasar", "Tanggal 2026-12-28", "Rantai dingin terdistribusi dengan tenaga hibrida surya dan penyimpanan dingin PCM serta kontrol presisi AIoT", "Unit modular ultra-kecil (Tipe A) dan unit hub kontainer 20 ft (Tipe B)", "Mencakup estimasi biaya dan profitabilitas, strategi penerapan per wilayah, serta peta jalan", "Lihat v1", "PDF Bahasa Korea", "Terbaru", "v2.1 Model Terintegrasi PEF", "Tanggal 2026-12-30", "Dikembangkan menjadi pusat desa untuk penyimpanan dan pengolahan primer", "Ditambahkan lini praperlakuan PEF (medan listrik berdenyut) → pencucian sanitasi HOCl → pengeringan", "Ditambahkan tabel spesifikasi dan foto peralatan (nama dan logo produsen disamarkan)", "Lihat v2.1", "Terbaru (draf)", "v3 Struktur Kayu dan Konstruksi oleh Mitra Lokal", "Tanggal 2026-12-31", "Struktur diubah dari kontainer menjadi rangka kayu dengan pelapis eksterior plastik (PC, FRP, PVC/ASA)", "Ruang dingin internal dari panel sandwich poliuretan prefabrikasi (ruang dalam ruang), dengan konstruksi kedap udara, penghalang kelembapan, dan pengatur udara", "Fasilitas dan peralatan dikerjakan bersama mitra lokal (mitra konstruksi kayu lokal masih dalam pembahasan)", "Ditambahkan gambar konsep struktur kayu; biaya ditampilkan sebagai referensi berdasarkan tipe kontainer v1/v2", "Lihat v3", "Draf terpisah", "Tinjauan internal", "Integrasi Pemantauan Kacamata Pintar (Draf) — Dalam tinjauan internal, privat", "Dalam tinjauan internal — Privat", "v3 adalah versi terbaru dan masih berupa draf. Tombol lihat membuka bahasa yang dipilih. PDF hanya tersedia dalam bahasa Korea.", "Tabel Perbandingan Versi", "Aspek", "Tanggal", "Konsep utama", "Rantai dingin terdistribusi yang menggabungkan tenaga hibrida surya dan penyimpanan dingin PCM dengan kontrol lingkungan presisi AIoT. Mendinginkan awal, mendinginkan, dan membekukan produk pertanian dan perikanan di lokasi produksi.", "Pusat desa untuk penyimpanan dan pengolahan primer. Menambahkan pengolahan primer di lokasi produksi pada fungsi penyimpanan v1 untuk menghasilkan produk kering dan bahan baku olahan.", "Mempertahankan model penyimpanan dan pengolahan primer PEF v2.1, mengubah struktur menjadi rangka kayu dengan pelapis eksterior plastik, serta mengerjakan fasilitas dan peralatan bersama mitra lokal.", "Struktur dan eksterior", ": Unit modular ultra-kecil 3–5 ton. Panel sandwich PU berdensitas tinggi, 100–120 mm.", ": Unit hub kontainer 20 ft berkapasitas 10 ton. PU kelas maritim 120–150 mm, pelapisan epoksi anti korosi.", "Sama seperti v1. Lini pengolahan digabungkan dengan unit modular ultra-kecil Tipe A dan unit hub kontainer 20 ft Tipe B.", "Rangka kayu + pelapis plastik (PC, FRP, PVC/ASA). Ruang dingin internal dari panel sandwich poliuretan.", "Tenaga listrik", "Tenaga surya + ESS LFP + penyimpanan dingin PCM. Mencakup konfigurasi dengan pengalihan otomatis antara jaringan listrik lokal (PLN) dan genset.", "Tipe A: surya 3–5 kWp, ESS 10 kWh", "Tipe B: surya 6–10 kWp, ESS 20 kWh", "Diperlukan tambahan daya untuk lini pengolahan di samping fasilitas penyimpanan v1. Konsumsi daya peralatan PEF dan pengering ditentukan setelah konsultasi. Stabilitas listrik desa perlu diperiksa sebelumnya.", "Mempertahankan konfigurasi v1/v2 berupa tenaga surya atap + ESS LFP + penyimpanan dingin PCM.", "Pendinginan dan kontrol lingkungan", "Kompresor inverter, kontrol suhu ±0,5°C, kelembapan relatif 80–95% untuk produk pertanian, dan pencairan bunga es cerdas berdasarkan deteksi bunga es. Penyimpanan dingin PCM mempertahankan suhu dingin saat listrik padam.", "Mempertahankan kontrol pendinginan dan lingkungan v1. Setelah dikeringkan, produk disimpan di penyimpanan pintar dengan suhu dan kelembapan terkendali.", "Mempertahankan kontrol presisi inverter dan AIoT v1/v2. Ruang dingin panel sandwich poliuretan prefabrikasi di dalam rangka kayu (ruang dalam ruang), konstruksi kedap udara, penghalang kelembapan, serta peralatan pengatur suhu dan kelembapan dan pendingin.", "Peralatan pengolahan (PEF, dll.)", "Tidak ada peralatan pengolahan terpisah. Hanya untuk penyimpanan; pengeringan bergantung pada fasilitas eksternal.", "Praperlakuan PEF kelas 40 kV → pencucian sanitasi HOCl (asam hipoklorit) → pengeringan beku, vakum, atau udara panas. Ditambahkan foto dan tabel spesifikasi peralatan.", "Mempertahankan lini v2.1: praperlakuan PEF → pencucian sanitasi → pengeringan.", "Pemantauan / IoT", "Sensor suhu dan kelembapan di beberapa titik serta sensor pintu, gerbang AIoT 4G/MQTT, penyimpanan lokal offline selama 30 hari. Dasbor cloud terintegrasi ONNAMU, pelacakan QR/RFID, dan peringatan bertingkat.", "Sama seperti v1 (untuk pemantauan fasilitas penyimpanan dingin).", "Sama seperti v1/v2. ONNAMU menangani pemantauan AIoT.", "Penanggung jawab konstruksi dan instalasi", "Perangkat kontrol utama dipasok dari Korea + perakitan semi-knocked-down (SKD) di Indonesia. Mengusulkan konstruksi lokal dan uji komisioning bersama tenaga teknis POLBAN. Ekspor unit jadi dari Korea juga dipertimbangkan.", "Mempertahankan konfigurasi fasilitas penyimpanan v1. Peralatan pengolahan masih dibahas dengan mitra teknologi PEF di Korea.", "Fasilitas dan peralatan dikerjakan bersama mitra lokal. ONNAMU (perencanaan, standar desain, pemantauan AIoT, integrasi PEF, pelatihan operasional) / mitra lokal (konstruksi rangka kayu dan eksterior, instalasi dan pemeliharaan peralatan, pengadaan material) / mitra teknologi Korea (PEF, perangkat kontrol). Mitra konstruksi kayu lokal masih dalam pembahasan.", "Status biaya", "Estimasi awal. Penawaran aktual ditetapkan setelah pemilihan mitra.", "Berdasarkan perakitan SKD lokal: Tipe A $21.000, Tipe B $35.500.", "Fasilitas penyimpanan mempertahankan estimasi v1. Harga peralatan lini pengolahan PEF ditentukan setelah konsultasi.", "Angka biaya sebelumnya ditampilkan sebagai referensi berdasarkan tipe kontainer v1/v2. Biaya konstruksi kayu ditentukan setelah menerima penawaran dari mitra lokal [perlu dikonfirmasi].", "Wilayah dan pelanggan sasaran", "Pelabuhan perikanan di Jawa bagian selatan (Cilacap, Pangandaran), pedesaan Jawa Barat (Bandung, Subang, dll.), serta pulau terpencil dan daerah tertinggal di Indonesia bagian timur. Nelayan, petani, koperasi desa, lembaga publik, dan rantai pasok makanan bergizi gratis (MBG).", "Menambahkan gudang desa dan pusat koperasi pada wilayah dan pelanggan sasaran v1. Uji coba di satu pusat dengan listrik yang relatif stabil, kemudian diperluas.", "Mempertahankan wilayah dan pelanggan sasaran v2.1. Berfokus pada pusat desa yang dapat memanfaatkan material dan tenaga kerja lokal.", "Risiko utama", "Korosi akibat garam di wilayah pesisir, listrik padam, tegangan rendah dan area tanpa sinyal, persyaratan komponen dalam negeri (TKDN) dan hambatan pengadaan, pendanaan yang belum terjamin, serta layanan purna jual lokal dan peran POLBAN yang belum ditetapkan.", "Risiko v1 tetap ada. Tambahan kebutuhan daya untuk peralatan pengolahan dan perlunya verifikasi efektivitas PEF untuk setiap produk melalui uji coba.", "Deformasi kayu, rayap, kelembapan, kebakaran, dan perbedaan kualitas konstruksi lokal. Diatasi dengan pengawetan kayu dan perlakuan antirayap, penghalang kelembapan, fondasi beton, pipa kabel tahan api, serta manual konstruksi standar dan daftar periksa inspeksi.", "Status", "Versi dasar dipertahankan", "Tersedia dalam tiga bahasa", "v1 dan v2.1 dirangkum berdasarkan masing-masing rencana bisnis. Integrasi Pemantauan Kacamata Pintar (draf), yang sedang dalam tinjauan internal, tidak disertakan dalam tabel perbandingan.", "Penyusunan rencana bisnis penyimpanan dingin berbasis tenaga hibrida surya dan penyimpanan dingin PCM dengan kontrol AIoT.", "v2 Model Terintegrasi PEF", "Mempertahankan v1 dan menambahkan model pusat desa untuk penyimpanan dan pengolahan primer dalam salinan terpisah.", "v2.1 Penambahan Informasi Peralatan", "Menambahkan konfigurasi dan tabel spesifikasi peralatan pengolahan PEF serta foto peralatan yang telah disamarkan.", "Membuat versi terpisah berdasarkan v2.1. Menambahkan struktur rangka kayu dengan pelapis eksterior plastik, konstruksi oleh mitra lokal, dan gambar konsep.", "ONNAMU Co., Ltd. · Rencana Bisnis Penyimpanan Pintar Skala Kecil untuk Produk Pertanian dan Perikanan di Indonesia · 대외비(경영진 보고용) / Rahasia (untuk laporan manajemen)"]}, "meta": {"ko": {"nav": "페이지 메뉴", "lang": "언어 선택", "print": "주식회사 온나무 (ONNAMU Co., Ltd.) · 대외비(경영진 보고용)"}, "en": {"nav": "Page navigation", "lang": "Language Switcher", "print": "ONNAMU Co., Ltd. · 대외비(경영진 보고용) / Confidential (for executive reporting)"}, "id": {"nav": "Navigasi halaman", "lang": "Pemilih bahasa", "print": "ONNAMU Co., Ltd. · 대외비(경영진 보고용) / Rahasia (untuk laporan manajemen)"}}}</script>
+<script>
+(function(){
+ var data=JSON.parse(document.getElementById("i18n-data").textContent);
+ var printStyle=document.createElement("style");
+ document.head.appendChild(printStyle);
+ function normalizeLang(raw){
+   if(!raw) return null;
+   var v=String(raw).toLowerCase().trim();
+   if(v==="kr"||v==="ko") return "ko";
+   if(v==="en") return "en";
+   if(v==="id") return "id";
+   return null;
+ }
+ function applyLanguage(lang,updateUrl,save){
+   var target=normalizeLang(lang)||"ko";
+   document.documentElement.setAttribute("lang",target);
+   document.title=data.text[target][4];
+   document.querySelectorAll("[data-i18n]").forEach(function(el){
+     el.textContent=data.text[target][Number(el.getAttribute("data-i18n"))];
+   });
+   document.querySelectorAll("a[data-version-path]").forEach(function(a){
+     a.setAttribute("href",a.getAttribute("data-version-path")+"?lang="+target);
+   });
+   document.querySelectorAll(".lang-btn").forEach(function(btn){
+     var active=btn.getAttribute("data-lang")===target;
+     btn.classList.toggle("active",active);
+     btn.setAttribute("aria-pressed",active?"true":"false");
+   });
+   document.querySelector(".topbar").setAttribute("aria-label",data.meta[target].nav);
+   document.querySelector(".lang-switch").setAttribute("aria-label",data.meta[target].lang);
+   printStyle.textContent="@page { @bottom-center { content:"+JSON.stringify(data.meta[target].print)+"; } } @media print { footer { display:none; } }";
+   if(save){try{localStorage.setItem("onnamu_smart_storage_lang",target);}catch(e){}}
+   if(updateUrl && window.history && window.history.replaceState){
+     try{
+       var url=new URL(window.location.href);
+       url.searchParams.set("lang",target);
+       window.history.replaceState(null,"",url.toString());
+     }catch(e){}
+   }
+ }
+ function fromLocation(){
+   var initial="ko";
+   try{
+     var q=normalizeLang(new URLSearchParams(window.location.search).get("lang"));
+     if(q) return q;
+     var saved=normalizeLang(localStorage.getItem("onnamu_smart_storage_lang"));
+     if(saved) initial=saved;
+   }catch(e){}
+   return initial;
+ }
+ document.querySelectorAll(".lang-btn").forEach(function(btn){
+   btn.addEventListener("click",function(){applyLanguage(btn.getAttribute("data-lang"),true,true);});
+ });
+ window.addEventListener("popstate",function(){applyLanguage(fromLocation(),false,false);});
+ applyLanguage(fromLocation(),false,false);
+})();
+</script>
 </body>
 </html>
